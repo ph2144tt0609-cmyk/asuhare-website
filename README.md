@@ -14,6 +14,7 @@
 | `images/asuhare-exterior.jpeg` | 外観写真 |
 | `favicon.ico` / `images/icon-192.png` / `images/apple-touch-icon.png` | ブラウザのタブ・検索結果・スマホのホーム画面に出るアイコン（ロゴの「晴」） |
 | （お知らせ欄） | 中身は **Google スプレッドシート（テトテリンクス管理）** から読み込む。`index.html` の `#news-list` の `data-src` に「ウェブに公開」した CSV の URL を入れる。空・読めないときは HTML に書いた既定の1件を出す。列は見出し名（日付・種類・見出し・本文・リンク・掲載）で探す |
+| `google1904d3b19ad3d561.html` | Google Search Console の所有権確認ファイル。**消さない**（消すと確認が外れる） |
 | `404.html` | 存在しないURLを開いたときのページ（検索には載せない設定） |
 | `CNAME` | GitHub Pages のカスタムドメイン指定。**消さない・書き換えない** |
 | `.nojekyll` | GitHub Pages に Jekyll を通させないための空ファイル。**消さない**（消すと `_` で始まるファイルが黙って配信されなくなる） |
@@ -32,6 +33,7 @@
    （main 以外のブランチ・`CNAME` が無い・公開してはいけない種類のファイルがある、のどれかなら止まる）
 
 詳しい手順・独自ドメインの設定・残作業は `DEPLOY.md` を見る。
+初めての PC で使えるようにするときは `はじめに_Claudeに読ませる.md` を Claude Code に渡す。Claude 向けの作業ルールは `CLAUDE.md`。
 
 ## 注意
 
