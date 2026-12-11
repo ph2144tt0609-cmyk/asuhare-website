@@ -117,3 +117,23 @@
 @media (hover:hover){.service-card:hover .service-mark svg{animation:icon-pop .5s cubic-bezier(.2,.7,.2,1.4)}}
 @keyframes icon-pop{0%{scale:1}50%{scale:1.18}100%{scale:1}}
 @media (prefers-reduced-motion:reduce){.service-card:hover .service-mark svg{animation:none}}
+
+/* Instagram はこちら */
+.instagram-section{padding:90px 24px 110px}
+.instagram-card{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:32px;width:100%;max-width:var(--max);margin:0 auto;padding:40px 48px;border-radius:32px;background:#fff;border:1px solid var(--line);box-shadow:0 20px 50px #0a2e5c12;position:relative;overflow:hidden}
+.instagram-card:before{content:"";position:absolute;inset:0 0 auto;height:6px;background:linear-gradient(90deg,#f58529,#dd2a7b,#8134af,#515bd4)}
+.instagram-icon{width:76px;height:76px;border-radius:24px;display:grid;place-items:center;color:#fff;background:linear-gradient(45deg,#f58529 0%,#dd2a7b 50%,#8134af 80%,#515bd4 100%)}
+.instagram-icon svg{width:38px;height:38px}
+.instagram-copy .eyebrow{margin-bottom:8px}
+.instagram-copy h2{font-size:clamp(26px,2.6vw,34px);font-weight:700;margin:0 0 8px;color:var(--ink)}
+.instagram-copy p:not(.eyebrow){margin:0;color:#2f3d4c;line-height:1.9}
+.instagram-button{display:inline-flex;align-items:center;gap:14px;padding:16px 26px;border-radius:999px;color:#fff;font-weight:700;white-space:nowrap;background:linear-gradient(90deg,#f58529 0%,#dd2a7b 45%,#8134af 75%,#515bd4 100%);box-shadow:0 10px 22px #dd2a7b2e;transition:translate .2s,box-shadow .2s}
+@media (hover:hover){.instagram-button:hover{translate:0 -2px;box-shadow:0 14px 28px #dd2a7b40}}
+@media (max-width:860px){
+  .instagram-section{padding:64px 20px 80px}
+  .instagram-card{grid-template-columns:1fr;gap:18px;padding:34px 26px;text-align:left}
+  .instagram-icon{width:60px;height:60px;border-radius:18px}
+  .instagram-icon svg{width:30px;height:30px}
+  .instagram-button{justify-content:space-between}
+}
+.footer-instagram{display:inline-flex;align-items:center;gap:6px}
