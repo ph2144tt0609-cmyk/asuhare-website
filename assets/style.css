@@ -156,3 +156,8 @@
 }
 @media (prefers-reduced-motion:reduce){.sky-orb{animation:none}}
 
+
+/* できること：詳しい説明文 */
+.service-card .service-lead{color:var(--green-800);font-weight:700}
+.service-card .service-desc{margin-top:14px;font-size:13.5px;line-height:1.95}
+.service-card:hover .service-lead{color:var(--lime)}
