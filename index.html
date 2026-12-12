@@ -595,8 +595,12 @@
       // 2枚目以降は、ページの表示が済んでから読み込む
       window.addEventListener('load', function () { slides.forEach(function (s) { s.loading = 'eager'; }); });
       function show(n) {
-        slides[cur].classList.remove('is-active'); dots[cur].removeAttribute('aria-current');
+        var prev = slides[cur];
+        if (n % slides.length === cur) return;
+        prev.classList.add('is-leaving'); prev.classList.remove('is-active'); dots[cur].removeAttribute('aria-current');
+        setTimeout(function () { if (!prev.classList.contains('is-active')) prev.classList.remove('is-leaving'); }, 2000);
         cur = (n + slides.length) % slides.length;
+        slides[cur].classList.remove('is-leaving'); void slides[cur].offsetWidth;
         slides[cur].classList.add('is-active'); dots[cur].setAttribute('aria-current', 'true');
       }
       function start() { if (!still && !timer) timer = setInterval(function () { show(cur + 1); }, DELAY); }
