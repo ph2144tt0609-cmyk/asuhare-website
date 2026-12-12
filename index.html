@@ -64,7 +64,7 @@
           </p>
         </div>
         <div class="hero-visual">
-          <div class="photo-frame"><img src="images/asuhare-exterior.jpeg" width="1200" height="900" alt="青空の下に立つ、あすはれ薬局の外観。入口にはマスコットのてるてる坊主" fetchpriority="high"/>
+          <div class="photo-frame hero-slider"><img src="images/asuhare-exterior.jpeg" width="1200" height="900" alt="青空の下に立つ、あすはれ薬局の外観。入口にはマスコットのてるてる坊主" class="hero-slide is-active" fetchpriority="high"/><img src="images/hero-exterior-wide.jpg" width="1280" height="960" alt="雲の切れ間から光が差す、あすはれ薬局の外観と駐車場" class="hero-slide" loading="lazy" decoding="async"/><img src="images/hero-sign.jpg" width="1280" height="960" alt="建物の壁に掲げた、てるてる坊主のマスコットと「あすはれ薬局」の看板" class="hero-slide" loading="lazy" decoding="async"/><img src="images/hero-entrance.jpg" width="1280" height="960" alt="花の鉢植えが並ぶ、あすはれ薬局の入口" class="hero-slide" loading="lazy" decoding="async"/><img src="images/hero-interior.jpg" width="1280" height="960" alt="木目と間接照明のあたたかい店内。受付カウンターと待合のソファ" class="hero-slide" loading="lazy" decoding="async"/><img src="images/hero-kids.jpg" width="1280" height="747" alt="店内のキッズスペース。やわらかいマットとおもちゃ" class="hero-slide" loading="lazy" decoding="async"/><div class="hero-dots" role="group" aria-label="写真の切り替え"><button type="button" aria-label="1枚目の写真を表示" aria-current="true"></button><button type="button" aria-label="2枚目の写真を表示"></button><button type="button" aria-label="3枚目の写真を表示"></button><button type="button" aria-label="4枚目の写真を表示"></button><button type="button" aria-label="5枚目の写真を表示"></button><button type="button" aria-label="6枚目の写真を表示"></button></div>
         </div>
         <div class="hero-badge" aria-label="月曜日から土曜日まで営業"><strong>MON — SAT</strong><span>9:00 — 18:30</span>
         </div>
@@ -582,6 +582,28 @@
           if (window.__reveal) window.__reveal(list.closest('section'));
         })
         .catch(function () {});
+    })();
+  </script>
+  <script>
+    (function () {
+      var root = document.querySelector('.hero-slider');
+      if (!root) return;
+      var slides = root.querySelectorAll('.hero-slide');
+      var dots = root.querySelectorAll('.hero-dots button');
+      var cur = 0, timer = null, DELAY = 5500;
+      var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      // 2枚目以降は、ページの表示が済んでから読み込む
+      window.addEventListener('load', function () { slides.forEach(function (s) { s.loading = 'eager'; }); });
+      function show(n) {
+        slides[cur].classList.remove('is-active'); dots[cur].removeAttribute('aria-current');
+        cur = (n + slides.length) % slides.length;
+        slides[cur].classList.add('is-active'); dots[cur].setAttribute('aria-current', 'true');
+      }
+      function start() { if (!still && !timer) timer = setInterval(function () { show(cur + 1); }, DELAY); }
+      function stop() { clearInterval(timer); timer = null; }
+      dots.forEach(function (d, i) { d.addEventListener('click', function () { stop(); show(i); start(); }); });
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+      start();
     })();
   </script>
 </body>
